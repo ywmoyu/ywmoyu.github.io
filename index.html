@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Agent、LLM、Transfer、pyTroch 四个方向的学习地图">
+  <meta name="description" content="Agent、LLM、Transformer、pyTroch 四个方向的学习地图与教程索引">
+  <meta name="theme-color" content="#F1F4F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08101C" media="(prefers-color-scheme: dark)">
   <title>ywmoyu · 学习地图</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233451b2'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='sans-serif'>y</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230E1B2C'/><path d='M16 6 26 16 16 26 6 16Z' fill='none' stroke='%23FFFFFF' stroke-width='1.8'/><circle cx='16' cy='16' r='2.4' fill='%23FFFFFF'/></svg>">
   <script>
     (function () {
       var saved = localStorage.getItem('ywmoyu-theme');
@@ -15,155 +20,394 @@
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">y</span>
-        <span>ywmoyu 的学习地图</span>
+<body id="top">
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-agent" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2.8"/>
+      <circle cx="5" cy="5" r="1.7"/>
+      <circle cx="19" cy="6" r="1.7"/>
+      <circle cx="6.5" cy="19" r="1.7"/>
+      <path d="M6.3 6.3 9.9 9.9M17.5 7.1 14.1 10.2M7.9 17.8 10.4 14.3"/>
+    </symbol>
+    <symbol id="i-llm" viewBox="0 0 24 24">
+      <path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v6.5a2.5 2.5 0 0 1-2.5 2.5h-6.2L6 19.5v-3.5H7A2.5 2.5 0 0 1 4.5 13.5Z"/>
+      <path d="M8 8.5h8M8 11.5h5"/>
+    </symbol>
+    <symbol id="i-transformer" viewBox="0 0 24 24">
+      <circle cx="5" cy="6" r="1.7"/>
+      <circle cx="5" cy="12" r="1.7"/>
+      <circle cx="5" cy="18" r="1.7"/>
+      <circle cx="18.5" cy="12" r="3"/>
+      <path d="M6.7 6.8 15.6 10.6M6.7 12h8.7M6.7 17.2l8.9-3.6"/>
+    </symbol>
+    <symbol id="i-pytorch" viewBox="0 0 24 24">
+      <path d="M12 3.2c2.9 3.3 5.6 6 5.6 9.4a5.6 5.6 0 1 1-11.2 0c0-3.4 2.2-5.7 3.7-7.9.5 1.7 1.4 3 2.7 3.8.4-1.9-.1-4.1-.8-5.3Z"/>
+      <path d="M12 13.1c1.3 1.5 2 2.5 2 3.5a2 2 0 1 1-4 0c0-1 .8-2.1 2-3.5Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M9 7h8v8"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="m14.8 9.2-1.7 4-4 1.7 1.7-4Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="ywmoyu 学习地图首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 5.5 26.5 16 16 26.5 5.5 16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+          <circle cx="16" cy="5.5" r="1.4" fill="currentColor"/>
+          <circle cx="26.5" cy="16" r="1.4" fill="currentColor"/>
+          <circle cx="16" cy="26.5" r="1.4" fill="currentColor"/>
+          <circle cx="5.5" cy="16" r="1.4" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <strong>学习地图</strong>
+          <small>LEARNING ATLAS</small>
+        </span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="主导航">
-        <a href="#categories">四个方向</a>
-        <a href="#contents">内容索引</a>
-        <a href="https://github.com/ywmoyu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#directions">方向</a>
+        <a href="#tutorials">教程</a>
+        <a class="nav-external" href="https://github.com/ywmoyu" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
-          <span class="theme-icon" aria-hidden="true"></span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false">
+          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
-        <button class="icon-btn hamburger" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">
-          <span class="hamburger-lines" aria-hidden="true"></span>
+        <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon menu-icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon menu-icon-close" aria-hidden="true"><use href="#i-close"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <section class="hero">
-      <div class="hero-inner">
+      <div class="hero-grid">
         <div class="hero-copy">
-          <h1>从 0 开始 <em>四大方向</em></h1>
-          <p class="hero-sub">Agent · LLM · Transfer · pyTroch</p>
-          <p class="tagline">把四个方向的知识整理成一页：从概念到实战，边学边记，慢慢搭起自己的技术地图。</p>
-          <div class="actions">
-            <a class="btn btn-brand" href="#categories">浏览分类</a>
-            <a class="btn btn-alt" href="https://github.com/ywmoyu/ywmoyu.github.io" target="_blank" rel="noopener noreferrer">查看仓库</a>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>PERSONAL LEARNING ATLAS</p>
+          <h1>四个方向，<br><em>一张学习地图</em>。</h1>
+          <p class="lede">从智能体到 Transformer，再把模型真正跑起来。这里按学习路径整理了 10 份教程，方便随时回到正确的起点。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#directions">
+              浏览方向
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="button button-ghost" href="https://github.com/ywmoyu/ywmoyu.github.io" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+              GitHub 仓库
+            </a>
           </div>
+          <ul class="hero-meta" aria-label="站点概览">
+            <li><b>04</b><span>个方向</span></li>
+            <li><b>10</b><span>份教程</span></li>
+            <li class="meta-live"><span class="live-dot" aria-hidden="true"></span>持续更新</li>
+          </ul>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-glow"></div>
-          <div class="visual-card">
-            <div class="visual-row"><span class="dot d-agent"></span><b>Agent</b><i></i></div>
-            <div class="visual-row"><span class="dot d-llm"></span><b>LLM</b><i></i></div>
-            <div class="visual-row"><span class="dot d-transfer"></span><b>Transfer</b><i></i></div>
-            <div class="visual-row"><span class="dot d-pytorch"></span><b>pyTroch</b><i></i></div>
+
+        <div class="hero-map-wrap">
+          <div class="map-card">
+            <div class="map-head"><span>FIG. 01</span><span>KNOWLEDGE MAP</span></div>
+            <svg class="hero-map" viewBox="0 0 480 480" role="img" aria-label="四个学习方向的关系图：Agent、LLM、Transformer 与 pyTroch">
+              <g class="map-paths" aria-hidden="true">
+                <path class="map-path map-path-agent" d="M208 212C182 188 154 164 130 146"/>
+                <path class="map-path map-path-llm" d="M268 208C300 182 330 156 354 130"/>
+                <path class="map-path map-path-transformer" d="M208 268C182 294 154 318 130 334"/>
+                <path class="map-path map-path-pytorch" d="M270 270C300 296 330 322 356 342"/>
+              </g>
+
+              <circle class="map-hub" cx="240" cy="240" r="46"/>
+              <text class="map-hub-title" x="240" y="236" text-anchor="middle">学习地图</text>
+              <text class="map-hub-sub" x="240" y="254" text-anchor="middle">ATLAS</text>
+
+              <a class="map-node domain-agent" href="#agent" aria-label="查看 Agent 教程">
+                <rect class="node-bg" x="40" y="82" width="142" height="58" rx="29"/>
+                <use class="node-icon" href="#i-agent" x="62" y="101" width="20" height="20"/>
+                <text class="node-title" x="92" y="108">Agent</text>
+                <text class="node-sub" x="92" y="125">智能体</text>
+              </a>
+
+              <a class="map-node domain-llm" href="#llm" aria-label="查看 LLM 教程">
+                <rect class="node-bg" x="298" y="66" width="132" height="58" rx="29"/>
+                <use class="node-icon" href="#i-llm" x="320" y="85" width="20" height="20"/>
+                <text class="node-title" x="350" y="92">LLM</text>
+                <text class="node-sub" x="350" y="109">大模型</text>
+              </a>
+
+              <a class="map-node domain-transformer" href="#transformer" aria-label="查看 Transformer 教程">
+                <rect class="node-bg" x="22" y="330" width="188" height="58" rx="29"/>
+                <use class="node-icon" href="#i-transformer" x="44" y="349" width="20" height="20"/>
+                <text class="node-title" x="74" y="356">Transformer</text>
+                <text class="node-sub" x="74" y="373">架构</text>
+              </a>
+
+              <a class="map-node domain-pytorch" href="#pytorch" aria-label="查看 pyTroch 教程">
+                <rect class="node-bg" x="300" y="342" width="140" height="58" rx="29"/>
+                <use class="node-icon" href="#i-pytorch" x="322" y="361" width="20" height="20"/>
+                <text class="node-title" x="352" y="368">pyTroch</text>
+                <text class="node-sub" x="352" y="385">张量</text>
+              </a>
+            </svg>
+            <div class="map-foot"><span>04 DOMAINS</span><span>10 LINKS</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="categories">
-      <div class="container">
-        <h2 class="section-title">四个方向</h2>
-        <p class="section-lead">点击卡片可跳到对应的内容索引。</p>
-        <div class="feature-grid">
-          <a class="feature" href="#agent">
-            <span class="feature-icon">🤖</span>
+    <section class="section" id="directions">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>DIRECTIONS / 方向</p>
+          <h2>从哪开始</h2>
+        </div>
+        <p class="section-lead">四个方向彼此相连：Agent 调用 LLM，LLM 建立在 Transformer 之上，而 pyTroch 负责把它们真正跑起来。</p>
+      </div>
+
+      <div class="domain-grid">
+        <a class="domain-card domain-agent" href="#agent">
+          <div class="domain-top">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg></span>
+            <span class="domain-kicker">AGENT</span>
+          </div>
+          <h3>Agent</h3>
+          <p class="domain-sub">智能体与工具调用</p>
+          <p class="domain-desc">从入门到架构，理解智能体如何规划、调用工具并完成任务。</p>
+          <div class="domain-foot"><span>6 份教程</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        </a>
+
+        <a class="domain-card domain-llm" href="#llm">
+          <div class="domain-top">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-llm"/></svg></span>
+            <span class="domain-kicker">LARGE LANGUAGE MODEL</span>
+          </div>
+          <h3>LLM</h3>
+          <p class="domain-sub">大模型基础与实践</p>
+          <p class="domain-desc">从模型上手到从零训练，建立对大模型能力边界的直觉。</p>
+          <div class="domain-foot"><span>2 份教程</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        </a>
+
+        <a class="domain-card domain-transformer" href="#transformer">
+          <div class="domain-top">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-transformer"/></svg></span>
+            <span class="domain-kicker">ATTENTION ARCHITECTURE</span>
+          </div>
+          <h3>Transformer</h3>
+          <p class="domain-sub">注意力与模型架构</p>
+          <p class="domain-desc">回到注意力机制本身，理解现代大模型的结构基础与实现方式。</p>
+          <div class="domain-foot"><span>1 份教程</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        </a>
+
+        <a class="domain-card domain-pytorch" href="#pytorch">
+          <div class="domain-top">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-pytorch"/></svg></span>
+            <span class="domain-kicker">TENSORS &amp; TRAINING</span>
+          </div>
+          <h3>pyTroch</h3>
+          <p class="domain-sub">张量与训练循环</p>
+          <p class="domain-desc">把张量、自动求导和训练循环真正跑一遍，让想法变成结果。</p>
+          <div class="domain-foot"><span>1 份教程</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section-index" id="tutorials">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>INDEX / 教程</p>
+          <h2>教程索引</h2>
+        </div>
+        <p class="section-lead">按难度与主题排列，点击任意条目直接前往原站。</p>
+      </div>
+
+      <div class="index">
+        <section class="index-group domain-agent" id="agent">
+          <div class="group-aside">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg></span>
+            <p class="group-kicker">AGENT</p>
             <h3>Agent</h3>
-            <p>智能体设计、工具调用、记忆与规划，让模型真正完成任务。</p>
-          </a>
-          <a class="feature" href="#llm">
-            <span class="feature-icon">🧠</span>
+            <p class="group-desc">从入门到架构，理解智能体如何规划、调用工具并完成任务。</p>
+            <span class="group-count">6 份教程</span>
+          </div>
+          <div class="lesson-list">
+            <a class="lesson" href="https://hello-agents.datawhale.cc/#/" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">初始</span>
+              <span class="lesson-main"><b>Hello Agents</b><small>Datawhale 入门教程</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lesson" href="https://datawhalechina.github.io/how-agentic/zh/#project" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">中级</span>
+              <span class="lesson-main"><b>How Agentic</b><small>智能体实践</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lesson" href="https://learn.shareai.run/zh/" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">中级</span>
+              <span class="lesson-main"><b>ShareAI 学习站</b><small>课程与实战</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lesson" href="https://bojieli.github.io/ai-agent-book/astro/" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">进阶</span>
+              <span class="lesson-main"><b>AI Agent Book</b><small>深入原理</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lesson" href="https://aliyun.github.io/ai-agent-handbook/" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">架构</span>
+              <span class="lesson-main"><b>AI Agent Handbook</b><small>工程与设计</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lesson" href="https://coderperseus.github.io/pi-agent-course/" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">视频</span>
+              <span class="lesson-main"><b>pi agent 实战</b><small>视频 + 文字教程</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="index-group domain-llm" id="llm">
+          <div class="group-aside">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-llm"/></svg></span>
+            <p class="group-kicker">LARGE LANGUAGE MODEL</p>
             <h3>LLM</h3>
-            <p>大模型基础、提示词、微调与评测，理解能力从哪来。</p>
-          </a>
-          <a class="feature" href="#transfer">
-            <span class="feature-icon">🔁</span>
-            <h3>Transfer</h3>
-            <p>迁移学习、领域适配与模型复用，把已有能力搬到新场景。</p>
-          </a>
-          <a class="feature" href="#pytorch">
-            <span class="feature-icon">🔥</span>
+            <p class="group-desc">从模型上手到从零训练，建立对大模型能力边界的直觉。</p>
+            <span class="group-count">2 份教程</span>
+          </div>
+          <div class="lesson-list">
+            <a class="lesson" href="https://modelscope.cn/active/ms-cookbook" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">初级</span>
+              <span class="lesson-main"><b>ModelScope Cookbook</b><small>模型上手实践</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lesson" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">中级</span>
+              <span class="lesson-main"><b>MiniMind</b><small>从零训练小模型</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="index-group domain-transformer" id="transformer">
+          <div class="group-aside">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-transformer"/></svg></span>
+            <p class="group-kicker">ATTENTION ARCHITECTURE</p>
+            <h3>Transformer</h3>
+            <p class="group-desc">回到注意力机制本身，理解现代大模型的结构基础与实现方式。</p>
+            <span class="group-count">1 份教程</span>
+          </div>
+          <div class="lesson-list">
+            <a class="lesson" href="https://gitlink.org.cn/ccf-ai-infra/Transformer-on-Metax" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">进阶</span>
+              <span class="lesson-main"><b>Transformer on Metax</b><small>架构与实现</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="index-group domain-pytorch" id="pytorch">
+          <div class="group-aside">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-pytorch"/></svg></span>
+            <p class="group-kicker">TENSORS &amp; TRAINING</p>
             <h3>pyTroch</h3>
-            <p>张量、自动求导、训练循环与部署，把想法跑起来。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contents">
-      <div class="container">
-        <h2 class="section-title">教程索引</h2>
-        <p class="section-lead">按方向整理的教程，点击卡片直接访问外部站点。</p>
-
-        <div class="content-group" id="agent">
-          <div class="group-head"><span class="group-icon">🤖</span><h3>Agent</h3><span class="group-count">6 个</span></div>
-          <div class="topic-grid">
-            <a class="topic" href="https://hello-agents.datawhale.cc/#/" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-agent">A</span><div><b>Hello Agents</b><small>初始 · Datawhale 入门教程</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-            <a class="topic" href="https://datawhalechina.github.io/how-agentic/zh/#project" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-agent">A</span><div><b>How Agentic</b><small>中级 · 智能体实践</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-            <a class="topic" href="https://learn.shareai.run/zh/" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-agent">A</span><div><b>ShareAI 学习站</b><small>中级 · 课程与实战</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-            <a class="topic" href="https://bojieli.github.io/ai-agent-book/astro/" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-agent">A</span><div><b>AI Agent Book</b><small>进阶 · 深入原理</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-            <a class="topic" href="https://aliyun.github.io/ai-agent-handbook/" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-agent">A</span><div><b>AI Agent Handbook</b><small>架构 · 工程与设计</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-            <a class="topic" href="https://coderperseus.github.io/pi-agent-course/" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-agent">A</span><div><b>pi agent 实战</b><small>视频 + 文字教程</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
+            <p class="group-desc">把张量、自动求导和训练循环真正跑一遍，让想法变成结果。</p>
+            <span class="group-count">1 份教程</span>
           </div>
-        </div>
-
-        <div class="content-group" id="llm">
-          <div class="group-head"><span class="group-icon">🧠</span><h3>LLM</h3><span class="group-count">3 个</span></div>
-          <div class="topic-grid">
-            <a class="topic" href="https://modelscope.cn/active/ms-cookbook" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-llm">L</span><div><b>ModelScope Cookbook</b><small>初级 · 模型上手实践</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-            <a class="topic" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-llm">L</span><div><b>MiniMind</b><small>中级 · 从零训练小模型</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-            <a class="topic" href="https://gitlink.org.cn/ccf-ai-infra/Transformer-on-Metax" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-llm">L</span><div><b>Transformer on Metax</b><small>Transformer · 架构与实现</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
+          <div class="lesson-list">
+            <a class="lesson" href="https://zh-v2.d2l.ai/chapter_installation/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="lesson-level">基础</span>
+              <span class="lesson-main"><b>动手学深度学习</b><small>安装与环境</small></span>
+              <svg class="icon icon-sm lesson-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
           </div>
-        </div>
-
-        <div class="content-group" id="transfer">
-          <div class="group-head"><span class="group-icon">🔁</span><h3>Transfer</h3><span class="group-count">0 个</span></div>
-          <div class="topic-grid">
-            <article class="topic topic-empty"><span class="topic-thumb t-empty">T</span><div><b>还没有教程链接</b><small>后续补充迁移学习、领域适配相关资源</small></div></article>
-          </div>
-        </div>
-
-        <div class="content-group" id="pytorch">
-          <div class="group-head"><span class="group-icon">🔥</span><h3>pyTroch</h3><span class="group-count">1 个</span></div>
-          <div class="topic-grid">
-            <a class="topic" href="https://zh-v2.d2l.ai/chapter_installation/index.html" target="_blank" rel="noopener noreferrer"><span class="topic-thumb t-pytorch">P</span><div><b>动手学深度学习</b><small>安装 · 环境与基础</small></div><span class="topic-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+        </section>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>基于 GitHub Pages 构建 · 内容持续更新</p>
-    <p>ywmoyu · <a href="https://github.com/ywmoyu" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">
+        <svg class="footer-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 5.5 26.5 16 16 26.5 5.5 16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+        </svg>
+        ywmoyu · 学习地图
+      </p>
+      <p class="footer-meta">基于 GitHub Pages 构建 · 内容持续更新 · <a href="https://github.com/ywmoyu" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
   </footer>
 
   <script>
     (function () {
       var root = document.documentElement;
+      var header = document.getElementById('site-header');
       var themeBtn = document.getElementById('theme-toggle');
       var menuBtn = document.getElementById('menu-toggle');
-      var navbar = document.getElementById('navbar');
+      var navLinks = document.getElementById('nav-links');
+
+      function syncTheme() {
+        var dark = root.classList.contains('dark');
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        themeBtn.setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
+      }
+
+      function closeMenu() {
+        header.classList.remove('nav-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', '打开导航菜单');
+      }
+
+      syncTheme();
 
       themeBtn.addEventListener('click', function () {
         var dark = root.classList.toggle('dark');
         localStorage.setItem('ywmoyu-theme', dark ? 'dark' : 'light');
+        syncTheme();
       });
 
       menuBtn.addEventListener('click', function () {
-        var open = navbar.classList.toggle('nav-open');
+        var open = header.classList.toggle('nav-open');
         menuBtn.setAttribute('aria-expanded', String(open));
         menuBtn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
       });
 
-      document.querySelectorAll('.nav-links a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          navbar.classList.remove('nav-open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        });
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+      });
+
+      var desktop = window.matchMedia('(min-width: 761px)');
+      desktop.addEventListener('change', function (event) {
+        if (event.matches) closeMenu();
       });
     })();
   </script>
