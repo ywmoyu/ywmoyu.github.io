@@ -3,25 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ywmoyu 的个人主页">
-  <title>ywmoyu · 个人主页</title>
+  <meta name="description" content="Agent、LLM、Transfer、pyTroch 四个方向的学习地图">
+  <title>ywmoyu · 学习地图</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233451b2'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='sans-serif'>y</text></svg>">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('ywmoyu-theme');
+      var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="hero">
-    <div class="card">
-      <p class="eyebrow">GITHUB PAGES</p>
-      <h1>你好，我是 <span>ywmoyu</span></h1>
-      <p class="tagline">不知道干点什么？那就学习吧！！</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/ywmoyu" target="_blank" rel="noopener noreferrer">查看我的 GitHub</a>
-        <!-- 在这里添加更多链接，例如博客、简历或项目页面 -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">y</span>
+        <span>ywmoyu 的学习地图</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="#categories">四个方向</a>
+        <a href="#contents">内容索引</a>
+        <a href="https://github.com/ywmoyu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn hamburger" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">
+          <span class="hamburger-lines" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>从 0 开始 <em>四大方向</em></h1>
+          <p class="hero-sub">Agent · LLM · Transfer · pyTroch</p>
+          <p class="tagline">把四个方向的知识整理成一页：从概念到实战，边学边记，慢慢搭起自己的技术地图。</p>
+          <div class="actions">
+            <a class="btn btn-brand" href="#categories">浏览分类</a>
+            <a class="btn btn-alt" href="https://github.com/ywmoyu/ywmoyu.github.io" target="_blank" rel="noopener noreferrer">查看仓库</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <div class="visual-card">
+            <div class="visual-row"><span class="dot d-agent"></span><b>Agent</b><i></i></div>
+            <div class="visual-row"><span class="dot d-llm"></span><b>LLM</b><i></i></div>
+            <div class="visual-row"><span class="dot d-transfer"></span><b>Transfer</b><i></i></div>
+            <div class="visual-row"><span class="dot d-pytorch"></span><b>pyTroch</b><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <h2 class="section-title">四个方向</h2>
+        <p class="section-lead">点击卡片可跳到对应的内容索引。</p>
+        <div class="feature-grid">
+          <a class="feature" href="#agent">
+            <span class="feature-icon">🤖</span>
+            <h3>Agent</h3>
+            <p>智能体设计、工具调用、记忆与规划，让模型真正完成任务。</p>
+          </a>
+          <a class="feature" href="#llm">
+            <span class="feature-icon">🧠</span>
+            <h3>LLM</h3>
+            <p>大模型基础、提示词、微调与评测，理解能力从哪来。</p>
+          </a>
+          <a class="feature" href="#transfer">
+            <span class="feature-icon">🔁</span>
+            <h3>Transfer</h3>
+            <p>迁移学习、领域适配与模型复用，把已有能力搬到新场景。</p>
+          </a>
+          <a class="feature" href="#pytorch">
+            <span class="feature-icon">🔥</span>
+            <h3>pyTroch</h3>
+            <p>张量、自动求导、训练循环与部署，把想法跑起来。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contents">
+      <div class="container">
+        <h2 class="section-title">内容索引</h2>
+        <p class="section-lead">下面是可直接替换的示例条目，按自己的笔记补充即可。</p>
+
+        <div class="content-group" id="agent">
+          <div class="group-head"><span class="group-icon">🤖</span><h3>Agent</h3><span class="group-count">2 篇</span></div>
+          <div class="topic-grid">
+            <article class="topic"><span class="topic-thumb t-agent">A</span><div><b>Agent 是什么</b><small>概念 · 从模型到智能体</small></div></article>
+            <article class="topic"><span class="topic-thumb t-agent">A</span><div><b>工具调用与循环</b><small>基础 · Tool use / ReAct</small></div></article>
+          </div>
+        </div>
+
+        <div class="content-group" id="llm">
+          <div class="group-head"><span class="group-icon">🧠</span><h3>LLM</h3><span class="group-count">2 篇</span></div>
+          <div class="topic-grid">
+            <article class="topic"><span class="topic-thumb t-llm">L</span><div><b>Transformer 与注意力</b><small>基础 · 模型结构</small></div></article>
+            <article class="topic"><span class="topic-thumb t-llm">L</span><div><b>提示词工程</b><small>实践 · 让输出更稳定</small></div></article>
+          </div>
+        </div>
+
+        <div class="content-group" id="transfer">
+          <div class="group-head"><span class="group-icon">🔁</span><h3>Transfer</h3><span class="group-count">2 篇</span></div>
+          <div class="topic-grid">
+            <article class="topic"><span class="topic-thumb t-transfer">T</span><div><b>迁移学习入门</b><small>概念 · 复用已有表示</small></div></article>
+            <article class="topic"><span class="topic-thumb t-transfer">T</span><div><b>领域适配</b><small>实践 · 从通用到专用</small></div></article>
+          </div>
+        </div>
+
+        <div class="content-group" id="pytorch">
+          <div class="group-head"><span class="group-icon">🔥</span><h3>pyTroch</h3><span class="group-count">2 篇</span></div>
+          <div class="topic-grid">
+            <article class="topic"><span class="topic-thumb t-pytorch">P</span><div><b>Tensor 与自动求导</b><small>基础 · 计算图</small></div></article>
+            <article class="topic"><span class="topic-thumb t-pytorch">P</span><div><b>训练循环</b><small>实践 · 数据到模型</small></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <p>由 GitHub Pages 驱动 · <a href="https://github.com/ywmoyu/ywmoyu.github.io" target="_blank" rel="noopener noreferrer">查看仓库</a></p>
+    <p>基于 GitHub Pages 构建 · 内容持续更新</p>
+    <p>ywmoyu · <a href="https://github.com/ywmoyu" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var menuBtn = document.getElementById('menu-toggle');
+      var navbar = document.getElementById('navbar');
+
+      themeBtn.addEventListener('click', function () {
+        var dark = root.classList.toggle('dark');
+        localStorage.setItem('ywmoyu-theme', dark ? 'dark' : 'light');
+      });
+
+      menuBtn.addEventListener('click', function () {
+        var open = navbar.classList.toggle('nav-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navbar.classList.remove('nav-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
