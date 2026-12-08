@@ -452,9 +452,14 @@ html.dark .btn-brand {
 .t-transfer { background: linear-gradient(135deg, #0b7285, #38d9a9); }
 .t-pytorch { background: linear-gradient(135deg, #d9480f, #ff922b); }
 
+.topic > div {
+  min-width: 0;
+}
+
 .topic b {
   display: block;
   font-size: 0.92rem;
+  overflow-wrap: anywhere;
 }
 
 .topic small {
@@ -462,6 +467,37 @@ html.dark .btn-brand {
   margin-top: 2px;
   color: var(--vp-c-text-3);
   font-size: 0.76rem;
+}
+
+.topic:hover b {
+  color: var(--vp-c-brand-1);
+}
+
+.topic-arrow {
+  margin-left: auto;
+  flex: none;
+  color: var(--vp-c-text-3);
+  font-size: 0.95rem;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.topic:hover .topic-arrow {
+  color: var(--vp-c-brand-1);
+  transform: translate(1px, -1px);
+}
+
+.topic-empty {
+  border-style: dashed;
+}
+
+.topic-empty:hover {
+  border-color: var(--vp-c-divider);
+  transform: none;
+}
+
+.t-empty {
+  color: var(--vp-c-text-3);
+  background: var(--vp-c-bg-soft);
 }
 
 /* ---------- 页脚 ---------- */
