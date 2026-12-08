@@ -3201,7 +3201,7 @@ body .hero h1 em {
 }
 
 body .hero-path {
-  gap: 6px;
+  gap: 5px;
 }
 
 body .hero-path a {
@@ -3210,7 +3210,7 @@ body .hero-path a {
 }
 
 body .hero-path-arrow {
-  width: 12px;
+  width: 10px;
 }
 
 body .lede {
@@ -3519,7 +3519,7 @@ body .note-form input {
   }
 
   body .hero-path-arrow {
-    width: 8px;
+    display: none;
   }
 
   body .tabs {
