@@ -3046,3 +3046,484 @@ body.reader-open {
     width: 10px;
   }
 }
+
+/* =========================================================
+   v3 · 编辑风技术图册（Editorial Atlas）
+   视觉覆盖层：暖纸色、发丝线、Fraunces 拉丁标题、方角控件。
+   只调整配色、字体、间距与细节，不改结构与交互。
+   ========================================================= */
+
+/* ---------- 令牌 ---------- */
+:root {
+  --font-display: "Fraunces", "PingFang SC", "HarmonyOS Sans SC",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+
+  --paper: #f2eee3;
+  --surface: #fffdf6;
+  --surface-2: #e9e2d1;
+  --ink: #141a21;
+  --muted: #5d646e;
+  --line: #d9d1be;
+  --line-strong: #c0b6a0;
+  --brand: #2447d8;
+  --brand-hover: #1b37b0;
+  --on-brand: #ffffff;
+  --brand-soft: rgba(36, 71, 216, 0.07);
+  --header-bg: rgba(242, 238, 227, 0.9);
+  --grid: rgba(20, 26, 33, 0.05);
+  --shadow-sm: 0 1px 0 rgba(20, 26, 33, 0.04);
+  --shadow-md: 0 18px 40px -32px rgba(64, 50, 26, 0.45);
+  --shadow-lg: 0 30px 70px -44px rgba(64, 50, 26, 0.5);
+
+  --agent: #7a5a10;
+  --agent-soft: rgba(122, 90, 16, 0.1);
+  --agent-line: rgba(122, 90, 16, 0.3);
+  --llm: #a01d59;
+  --llm-soft: rgba(160, 29, 89, 0.1);
+  --llm-line: rgba(160, 29, 89, 0.3);
+  --transformer: #0e6f68;
+  --transformer-soft: rgba(14, 111, 104, 0.1);
+  --transformer-line: rgba(14, 111, 104, 0.3);
+  --pytorch: #b8420e;
+  --pytorch-soft: rgba(184, 66, 14, 0.1);
+  --pytorch-line: rgba(184, 66, 14, 0.3);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --nav-height: 64px;
+}
+
+html.dark {
+  --paper: #0c1014;
+  --surface: #141a20;
+  --surface-2: #1a222a;
+  --ink: #ece7db;
+  --muted: #99a2ad;
+  --line: #262e37;
+  --line-strong: #35404b;
+  --brand: #93a7ff;
+  --brand-hover: #b4c2ff;
+  --on-brand: #0c1014;
+  --brand-soft: rgba(147, 167, 255, 0.14);
+  --header-bg: rgba(12, 16, 20, 0.9);
+  --grid: rgba(255, 255, 255, 0.045);
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 18px 40px -32px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 70px -44px rgba(0, 0, 0, 0.8);
+
+  --agent: #e3c06b;
+  --agent-soft: rgba(227, 192, 107, 0.14);
+  --agent-line: rgba(227, 192, 107, 0.3);
+  --llm: #ff8fb6;
+  --llm-soft: rgba(255, 143, 182, 0.14);
+  --llm-line: rgba(255, 143, 182, 0.3);
+  --transformer: #5fd9c4;
+  --transformer-soft: rgba(95, 217, 196, 0.13);
+  --transformer-line: rgba(95, 217, 196, 0.3);
+  --pytorch: #ffa26b;
+  --pytorch-soft: rgba(255, 162, 107, 0.14);
+  --pytorch-line: rgba(255, 162, 107, 0.3);
+}
+
+/* ---------- 底纹与排版 ---------- */
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(880px 520px at 88% -12%, var(--brand-soft), transparent 62%),
+    radial-gradient(circle at 1px 1px, var(--grid) 1px, transparent 0);
+  background-size: auto, 24px 24px;
+  background-repeat: no-repeat, repeat;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+body h1,
+body h2,
+body h3,
+body h4 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+body .eyebrow {
+  gap: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+}
+
+body .eyebrow-dot {
+  width: 22px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--brand);
+  box-shadow: none;
+}
+
+/* ---------- 顶栏 ---------- */
+body .brand-text strong {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+body .nav-links {
+  gap: 26px;
+  font-size: 0.82rem;
+}
+
+body .nav-links a::after {
+  background: var(--brand);
+}
+
+body .icon-button {
+  width: 34px;
+  height: 34px;
+  border-color: var(--line);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- 首屏 ---------- */
+body .hero h1 {
+  font-size: clamp(2.5rem, 5.2vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+body .hero h1 em {
+  font-style: normal;
+  color: var(--brand);
+  background: none;
+}
+
+body .hero-path {
+  gap: 6px;
+}
+
+body .hero-path a {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+}
+
+body .hero-path-arrow {
+  width: 12px;
+}
+
+body .lede {
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+body .hero-meta {
+  gap: 28px;
+}
+
+body .hero-meta b {
+  font-size: 1.7rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+body .map-card {
+  box-shadow: none;
+  border-color: var(--line-strong);
+}
+
+/* ---------- 按钮 ---------- */
+body .button {
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+
+body .button:hover {
+  transform: none;
+}
+
+body .button-primary {
+  box-shadow: none;
+}
+
+body .button-ghost {
+  background: transparent;
+}
+
+/* ---------- 分区标题 ---------- */
+body .section-head {
+  align-items: flex-end;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+body .section-index {
+  border-top: 0;
+}
+
+body .section-head h2 {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  line-height: 1.08;
+}
+
+body .section-lead {
+  max-width: 46ch;
+  font-size: 0.9rem;
+}
+
+/* ---------- 学习路径 ---------- */
+body .path-stage {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+
+body .stage-marker {
+  padding-top: 22px;
+}
+
+body .stage-num {
+  width: 44px;
+  height: 44px;
+  border-color: var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--tone);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+body .path-stage:not(:last-child) .stage-marker::after {
+  top: 76px;
+  left: 21px;
+  background: linear-gradient(var(--line-strong), var(--line));
+}
+
+body .stage-card {
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+body .stage-card::before {
+  height: 3px;
+  opacity: 1;
+}
+
+body .stage-id h3 {
+  font-size: 1.85rem;
+  letter-spacing: -0.03em;
+}
+
+body .stage-kicker {
+  letter-spacing: 0.16em;
+}
+
+body .stage-brief {
+  gap: 0;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+body .stage-brief > div {
+  padding-right: 22px;
+}
+
+body .stage-brief > div + div {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+
+body .stage-brief > div:last-child {
+  padding-right: 0;
+}
+
+body .stage-brief dt {
+  letter-spacing: 0.16em;
+}
+
+body .stage-brief dd {
+  font-size: 0.86rem;
+}
+
+body .stage-steps {
+  margin-top: 20px;
+}
+
+body .step {
+  padding: 14px 0;
+}
+
+/* ---------- 教程索引 ---------- */
+body .index-group {
+  border-top: 1px solid var(--tone);
+}
+
+body .group-aside h3 {
+  font-size: 1.3rem;
+}
+
+body .group-count {
+  letter-spacing: 0.08em;
+}
+
+body .lesson {
+  padding: 15px 14px;
+}
+
+body .lesson:hover {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--tone);
+}
+
+/* ---------- 我的阅读 ---------- */
+body .tabs {
+  width: 100%;
+  gap: 28px;
+  margin-bottom: 28px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+body .tab {
+  margin-bottom: -1px;
+  padding: 10px 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+body .tab.is-active {
+  background: transparent;
+  box-shadow: none;
+  border-bottom-color: var(--brand);
+}
+
+body .stat-grid {
+  gap: 20px;
+}
+
+body .stat {
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+body .stat b {
+  font-size: clamp(1.7rem, 2.8vw, 2.1rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+body .stat span {
+  margin-top: 6px;
+}
+
+body .resume-card {
+  box-shadow: none;
+}
+
+body .resume-card:hover {
+  border-color: var(--brand);
+}
+
+body .block-head {
+  padding-bottom: 12px;
+}
+
+body .note {
+  border-radius: var(--radius-md);
+}
+
+/* ---------- 阅读器 ---------- */
+body .reader-bar {
+  background: var(--surface);
+}
+
+body .reader-back {
+  border-radius: var(--radius-sm);
+}
+
+body .toc-item.is-active {
+  background: var(--brand-soft);
+}
+
+body .reader-notes,
+body .reader-toc {
+  background: var(--surface);
+}
+
+body .note-form textarea,
+body .note-form input {
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- v3 移动端收口 ---------- */
+@media (max-width: 760px) {
+  body .path-stage {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  body .stage-marker {
+    padding-top: 20px;
+  }
+
+  body .stage-num {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+  }
+
+  body .path-stage:not(:last-child) .stage-marker::after {
+    top: 62px;
+    left: 17px;
+  }
+
+  body .stage-card {
+    padding: 18px;
+  }
+
+  body .stage-id h3 {
+    font-size: 1.35rem;
+  }
+
+  body .stage-brief {
+    gap: 14px;
+  }
+
+  body .stage-brief > div,
+  body .stage-brief > div + div {
+    padding: 0;
+    border-left: 0;
+  }
+
+  body .section-head {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 540px) {
+  body .hero-path a {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+
+  body .hero-path-arrow {
+    width: 8px;
+  }
+
+  body .tabs {
+    gap: 20px;
+  }
+}
+
